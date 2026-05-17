@@ -34,7 +34,7 @@ El formulario React recoge nombre, email y mensaje del visitante y hace un POST 
 Al desarrollar en local (`http://localhost:3000`), las peticiones al endpoint de API Gateway eran bloqueadas porque Lambda solo permitía el origen `https://yucami.com`. El error en consola era:
 
 ```
-Access to fetch at 'https://dezerftu66.execute-api.us-east-1.amazonaws.com/prod/contact'
+Access to fetch at 'https://an45k74obl.execute-api.us-east-1.amazonaws.com/contact'
 from origin 'http://localhost:3000' has been blocked by CORS policy:
 No 'Access-Control-Allow-Origin' header is present on the requested resource.
 ```
@@ -43,11 +43,9 @@ Se resolvió en dos pasos:
 
 1. Configurar CORS en API Gateway para permitir ambos orígenes:
 
-```bash
-aws apigatewayv2 update-api \
-  --api-id dezerftu66 \
-  --cors-configuration AllowOrigins="https://yucami.com,http://localhost:3000",AllowMethods="POST,OPTIONS",AllowHeaders="Content-Type"
-```
+Se resolvió configurando CORS en API Gateway desde la consola, 
+permitiendo los orígenes `https://yucami.com` y `http://localhost:3000`,
+con método POST y header Content-Type.
 
 2. Cambiar el header `Access-Control-Allow-Origin` en Lambda de `https://yucami.com` a `*` durante el desarrollo.
 
@@ -78,7 +76,7 @@ Lambda necesita un rol IAM para poder llamar a SES y escribir logs en CloudWatch
 ## Flujo de acceso
 
 1. El visitante rellena el formulario en `yucami.com` y hace clic en enviar
-2. React hace un POST a `https://dezerftu66.execute-api.us-east-1.amazonaws.com/prod/contact`
+2. React hace un POST a `https://an45k74obl.execute-api.us-east-1.amazonaws.com/contact`
 3. El navegador hace una petición OPTIONS (preflight) para verificar CORS
 4. API Gateway responde al preflight con los headers CORS correctos
 5. El navegador hace el POST real con los datos en JSON
@@ -121,5 +119,5 @@ proyecto2-serverless-form/
 
 ## URLs
 
-- **Endpoint API**: `https://dezerftu66.execute-api.us-east-1.amazonaws.com/prod/contact`
+- **Endpoint API**: `https://an45k74obl.execute-api.us-east-1.amazonaws.com/contact`
 - **Portfolio**: https://yucami.com
